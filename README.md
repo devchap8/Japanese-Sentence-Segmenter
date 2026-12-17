@@ -47,7 +47,7 @@ The response lists the matches (`key`, `length`, `entries` with kanji forms, rea
 | `core/` | C++ library: UTF-8, trie, dictionary loader, ranking, baselines |
 | `cli/` | `jss lookup <word>` |
 | `server/` | `jss_server` and the JSON API |
-| `web/` | The page (HTML, CSS, plain JS) |
+| `web/` | The page (HTML, CSS, plain JS; wanakana in `web/vendor/`) |
 | `tests/` | Unit tests (Catch2) |
 | `bench/` | Benchmark harness, corpus script, plot script |
 | `data/` | Dictionary preprocessing; sources and licenses |
@@ -55,4 +55,4 @@ The response lists the matches (`key`, `length`, `entries` with kanji forms, rea
 
 ## Data credits
 
-Uses [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html) (CC BY-SA 4.0, Electronic Dictionary Research and Development Group) and pitch accent data from [Kanjium](https://github.com/mifunetoshiro/kanjium). See `data/README.md`. The benchmark text is seven public-domain novels by Natsume Sōseki from [Aozora Bunko](https://www.aozora.gr.jp/).
+Uses [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html) (CC BY-SA 4.0, Electronic Dictionary Research and Development Group) and pitch accent data from [Kanjium](https://github.com/mifunetoshiro/kanjium). See `data/README.md`. Romaji input on the page uses [wanakana](https://github.com/WaniKani/WanaKana) (MIT), copied into `web/vendor/`. The benchmark text is seven public-domain novels by Natsume Sōseki from [Aozora Bunko](https://www.aozora.gr.jp/).

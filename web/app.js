@@ -179,12 +179,12 @@ function searchSoon() {
   timer = setTimeout(search, 120);
 }
 
-// --- Romaji input (wanakana, loaded from a CDN; the page works without it) -----
+// --- Romaji input (wanakana, local copy in vendor/; the page works without it) -
 
 function setRomaji(on) {
   if (!window.wanakana) {
     romaji.disabled = true;
-    romaji.parentElement.title = "wanakana did not load (offline?)";
+    romaji.parentElement.title = "wanakana did not load (web/vendor/wanakana.js missing?)";
     return;
   }
   if (on) window.wanakana.bind(input, { IMEMode: true });
