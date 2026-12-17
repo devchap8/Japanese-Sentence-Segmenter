@@ -1,7 +1,5 @@
 # AI usage log
 
-The course requires a report section on AI use: where AI tools were used, what they got wrong, and what was fixed or rejected. Add an entry each time, while it is fresh.
-
 | Date | Tool | What I asked for | What I used | What was wrong / what I changed or rejected |
 | --- | --- | --- | --- | --- |
 | 2026-10-29 | Claude | Project plan from the course rubric | Architecture, baselines, evaluation plan, timeline | |
@@ -19,4 +17,4 @@ The course requires a report section on AI use: where AI tools were used, what t
 | 2026-11-13 | Claude | Baselines (hash index, sorted array + binary search) with the same interface as the trie, and the equivalence test | `core/src/baselines.cpp`, `core/include/jss/baselines.hpp`, `tests/test_baselines.cpp` | First draft of `SortedArrayIndex::build` had a half-finished workaround for inserts after build; replaced with "build once, insert after throws". A deliberately broken sorted array passed every test, because `key[key.size()]` reads as U+0000; added a test with NUL characters, which catches it. Reviewed the code myself afterwards. |
 | 2026-11-16 | Claude | Benchmark harness, text corpus and plots 1–4 | `bench/bench.cpp` (`jss_bench` target), `bench/fetch_corpus.py` (seven Sōseki novels from Aozora Bunko, 1.13M characters), `bench/plot.py`, `bench/README.md`, `docs/figures/*.png` | Five novels gave only 820K characters, short of the planned 1M; added それから and 門. First figures had gridlines drawn over the bars and a legend covering the hash line; fixed. |
 | 2026-11-16 | Claude | HTTP server, JSON API with tests, and a basic page | `server/main.cpp`, `server/api.cpp`, `server/api.hpp`, `tests/test_api.cpp`, `web/` | The trie doesn't expose its walk, so the trie path is computed with `predictive_search(prefix, 1)` per character. The first page overflowed at phone width (the example buttons couldn't shrink); fixed. |
-| 2026-12-17 | Claude | README check and a local copy of wanakana so the page works offline at the showcase | `web/vendor/wanakana.js` + its MIT license, `web/README.md` rewritten (it still described the old WebAssembly plan), wanakana credit in `README.md` | |
+| 2026-12-17 | Claude | README check and a local copy of wanakana so the page works offline at the showcase; later an overview and example for the README | `web/vendor/wanakana.js` + its MIT license, `web/README.md` rewritten (it still described the old WebAssembly plan), wanakana credit, Overview and Example sections in `README.md` | |

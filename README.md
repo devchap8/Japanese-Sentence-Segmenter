@@ -4,6 +4,16 @@ A Japanese dictionary lookup built on a trie. Type Japanese and the page lists e
 
 Final project for CSC 212 (Data Structures and Abstractions), University of Rhode Island, Fall 2026. The project started as a full sentence segmenter (`docs/PLAN.md`) and was scoped down to this dictionary (`docs/PLAN-dictionary.md`); the data structure, baselines, benchmarks and tests are at the depth planned for the segmenter.
 
+## Overview
+
+- **Data:** JMdict, about 219,000 entries and 500,000 keys (every kanji spelling and reading), with pitch accent from Kanjium.
+- **Data structure:** a trie over Unicode code points, written in C++17. Each node stores the indexes of the entries whose spelling ends there.
+- **Queries:** common-prefix search (every word the input starts with, in one walk) and predictive search (every word that starts with the input). Both are ranked by JMdict frequency tags.
+- **Baselines:** a hash map and a sorted array with binary search, which answer the same queries with identical results.
+- **Result:** scanning a 1-million-character novel corpus takes 201 ms with the trie, 668 ms with the sorted array and 6.4 s with the hash map. The trie uses the most memory (83 MiB, against 38 MiB for the sorted array).
+- **Tests:** Catch2 tests for each component, including brute-force oracle tests on random dictionaries and an equivalence test across all three structures.
+- **Interfaces:** a command-line lookup (`jss lookup`), an HTTP server with a JSON API (`jss_server`), and a search page with romaji input and a view of the trie walk.
+
 ## How it works
 
 1. `data/build_dict.py` turns JMdict and Kanjium pitch data into `data/dict.tsv`: about 219,000 entries and 500,000 keys (kanji forms and readings).
@@ -28,6 +38,35 @@ ctest --test-dir build --output-on-failure   # tests
 ```
 
 `jss_server` takes `--dict`, `--web`, `--host` and `--port` (default `127.0.0.1:8080`; `--host 0.0.0.0` lets other machines connect). The dictionary loads in under a second in a Release build.
+
+### Example
+
+```
+$ ./build/jss lookup 日本語学校
+loaded 218995 entries, 499678 keys in 706 ms
+== 日本語学校: 5 matches
+
+日本語学校  (1 entry)
+  日本語学校  【にほんごがっこう】  (JMdict 2689530)
+    1. (n) Japanese language school (for non-native speakers)
+
+日本語学  (1 entry)
+  日本語学  【にほんごがく】  (JMdict 2259010)
+    1. (n) Japanese linguistics
+
+日本語  (1 entry)
+  日本語  【にほんご [0]; にっぽんご [0]】  (JMdict 1464530)
+    1. (n) Japanese (language)
+
+日本  (1 entry)
+  日本  【にほん [2]; にっぽん [3]】  (JMdict 1582710)
+    1. (n) Japan
+
+日  (4 entries)
+  ...
+```
+
+The numbers in brackets are pitch accent downstep positions. On the page, the same query lists the same five words as cards and shows the trie walk 日 → 本 → 語 → 学 → 校, with a filled node wherever a word ends.
 
 To reproduce the benchmarks: `python bench/fetch_corpus.py`, then `./build/jss_bench` and `python bench/plot.py` (needs matplotlib). Details in `bench/README.md`.
 
